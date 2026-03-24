@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RSVP: Veterinary Relief Made Simple</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green-deep:    #1D4D2A;
+  --green-primary: #2E6B3E;
+  --green-mid:     #4A8C5C;
+  --green-light:   #A8C9B0;
+  --green-pale:    #EAF2EC;
+  --slate:         #3D5A73;
+  --slate-light:   #6B8FA8;
+  --slate-pale:    #E8EFF4;
+  --caramel:       #A67C52;
+  --caramel-light: #C49A6C;
+  --cream:         #F7F4EE;
+  --warm-white:    #FDFCFA;
+  --ink:           #1A1A18;
+  --ink-mid:       #4A4A46;
+  --ink-light:     #9A9A94;
+  --rule:          #DDD9D0;
+  --font-display:  'Playfair Display', Georgia, serif;
+  --font-body:     'DM Sans', system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--cream); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.65; overflow-x: hidden; }
+
+/* grain overlay */
+body::after {
+  content: ''; position: fixed; inset: 0; z-index: 9999; pointer-events: none; opacity: 0.024;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(29,77,42,0.96); backdrop-filter: blur(16px);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 48px; height: 60px;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-mark {
+  width: 34px; height: 34px; background: var(--caramel-light); border-radius: 6px;
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--green-deep);
+  transition: transform 0.3s cubic-bezier(0.34,1.4,0.64,1);
+}
+.nav-logo:hover .nav-logo-mark { transform: rotate(-5deg) scale(1.08); }
+.nav-logo-text { font-family: var(--font-display); font-size: 20px; font-weight: 700; color: white; letter-spacing: 0.03em; }
+.nav-links { display: flex; align-items: center; gap: 28px; list-style: none; }
+.nav-links a { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.6); text-decoration: none; letter-spacing: 0.02em; transition: color 0.2s; }
+.nav-links a:hover { color: white; }
+.nav-ctas { display: flex; gap: 12px; align-items: center; }
+.btn-ghost { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.75); text-decoration: none; padding: 7px 16px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s; }
+.btn-ghost:hover { color: white; border-color: rgba(255,255,255,0.5); }
+.btn-primary { font-size: 13px; font-weight: 600; color: var(--green-deep); background: var(--caramel-light); text-decoration: none; padding: 8px 18px; border-radius: 6px; transition: all 0.2s; }
+.btn-primary:hover { background: white; transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh; background: var(--green-deep);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  padding: 110px 48px 90px; position: relative; overflow: hidden;
+}
+/* animated dot grid */
+.hero-dots {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(circle, rgba(168,201,176,0.16) 1px, transparent 1px);
+  background-size: 30px 30px;
+  mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 85% 85% at 50% 50%, black 20%, transparent 100%);
+  animation: dotDrift 18s ease-in-out infinite alternate;
+}
+@keyframes dotDrift { from { background-position: 0 0; } to { background-position: 30px 15px; } }
+
+/* glowing orbs */
+.orb { position: absolute; border-radius: 50%; pointer-events: none; filter: blur(70px); }
+.orb-1 { width: 440px; height: 440px; background: rgba(74,140,92,0.22); top: -100px; right: -80px; animation: orb1 16s ease-in-out infinite alternate; }
+.orb-2 { width: 300px; height: 300px; background: rgba(61,90,115,0.18); bottom: -60px; left: 4%; animation: orb2 11s ease-in-out infinite alternate; }
+.orb-3 { width: 200px; height: 200px; background: rgba(196,154,108,0.14); top: 45%; left: 58%; animation: orb3 9s ease-in-out infinite alternate; }
+@keyframes orb1 { from { transform: translate(0,0) scale(1); } to { transform: translate(24px,-36px) scale(1.1); } }
+@keyframes orb2 { from { transform: translate(0,0); } to { transform: translate(-20px,28px); } }
+@keyframes orb3 { from { transform: translate(0,0) scale(1); } to { transform: translate(16px,-20px) scale(1.15); } }
+
+/* concentric rings */
+.ring { position: absolute; border-radius: 50%; pointer-events: none; border: 1px solid rgba(255,255,255,0.05); animation: ringBreath 7s ease-in-out infinite; }
+.ring-a { width: 640px; height: 640px; top: -170px; right: -170px; animation-delay: 0s; }
+.ring-b { width: 400px; height: 400px; top: -90px; right: -90px; animation-delay: 2s; }
+.ring-c { width: 520px; height: 520px; bottom: -220px; left: -110px; animation-delay: 4s; }
+@keyframes ringBreath { 0%,100% { opacity: 0.35; } 50% { opacity: 0.9; } }
+
+.hero-inner { max-width: 860px; width: 100%; text-align: center; position: relative; z-index: 1; }
+.hero-eyebrow { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--caramel-light); margin-bottom: 28px; opacity: 0; animation: fadeUp 0.6s ease 0.2s both; }
+.hero-toggle { display: inline-flex; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.12); border-radius: 50px; padding: 4px; margin-bottom: 40px; gap: 4px; opacity: 0; animation: fadeUp 0.6s ease 0.4s both; }
+.toggle-btn { font-size: 14px; font-weight: 500; padding: 10px 28px; border-radius: 50px; border: none; cursor: pointer; transition: all 0.3s; color: rgba(255,255,255,0.5); background: transparent; }
+.toggle-btn.active { background: white; color: var(--green-deep); font-weight: 600; box-shadow: 0 2px 14px rgba(0,0,0,0.2); }
+.hero-content { min-height: 260px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.hero-panel { display: none; flex-direction: column; align-items: center; animation: fadeUp 0.4s ease both; }
+.hero-panel.active { display: flex; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(40px,5.5vw,72px); font-weight: 700; color: white; line-height: 1.08; margin-bottom: 22px; max-width: 800px; }
+.hero h1 em { font-style: italic; color: var(--green-light); }
+.hero-sub { font-size: 18px; color: rgba(255,255,255,0.5); max-width: 560px; line-height: 1.7; margin-bottom: 40px; }
+.hero-cta-row { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.btn-hero-primary { font-size: 15px; font-weight: 600; color: var(--green-deep); background: var(--caramel-light); text-decoration: none; padding: 14px 32px; border-radius: 8px; transition: all 0.25s; border: none; cursor: pointer; box-shadow: 0 4px 20px rgba(196,154,108,0.35); }
+.btn-hero-primary:hover { background: white; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(255,255,255,0.18); }
+.btn-hero-secondary { font-size: 15px; font-weight: 500; color: rgba(255,255,255,0.75); text-decoration: none; padding: 14px 28px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); transition: all 0.25s; }
+.btn-hero-secondary:hover { color: white; border-color: rgba(255,255,255,0.5); background: rgba(255,255,255,0.06); }
+.hero-tags { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 24px; }
+.qtag { font-size: 12px; font-weight: 500; color: var(--green-light); background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); padding: 5px 14px; border-radius: 20px; text-decoration: none; transition: all 0.2s; }
+.qtag:hover { background: rgba(255,255,255,0.13); color: white; }
+.scroll-hint { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 8px; opacity: 0; animation: fadeIn 1s ease 1.6s both; color: rgba(255,255,255,0.22); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; }
+.scroll-line { width: 1px; height: 36px; background: linear-gradient(to bottom, rgba(255,255,255,0.22), transparent); animation: lineScroll 2.2s ease-in-out infinite; }
+@keyframes lineScroll { 0%,100% { transform: scaleY(1); opacity: 0.8; } 50% { transform: scaleY(0.5); opacity: 0.3; } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* TRUST BAR */
+.trust-bar {
+  background: var(--warm-white); border-bottom: 1px solid var(--rule); padding: 32px 48px; position: relative; overflow: hidden;
+}
+.trust-bar::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px; background: linear-gradient(to right, transparent, var(--green-primary), var(--caramel-light), var(--slate-light), transparent); }
+.trust-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+.trust-label { font-size: 10px; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-light); white-space: nowrap; }
+.trust-stats { display: flex; gap: 44px; flex-wrap: wrap; align-items: center; }
+.trust-stat { text-align: center; }
+.trust-stat-num { font-family: var(--font-display); font-size: 28px; font-weight: 700; color: var(--green-deep); line-height: 1; transition: transform 0.3s; }
+.trust-stat:hover .trust-stat-num { transform: scale(1.1); }
+.trust-stat-lbl { font-size: 11px; color: var(--ink-light); margin-top: 3px; }
+
+/* USE CASES */
+.use-bg {
+  background: var(--warm-white); border-bottom: 1px solid var(--rule); position: relative; overflow: hidden;
+}
+.use-bg::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(29,77,42,0.03) 1px, transparent 1px); background-size: 28px 28px; }
+.section { max-width: 1100px; margin: 0 auto; padding: 96px 48px; }
+.slabel { font-size: 10px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--caramel); margin-bottom: 14px; }
+.stitle { font-family: var(--font-display); font-size: clamp(30px,3.5vw,46px); font-weight: 600; line-height: 1.12; color: var(--green-deep); margin-bottom: 16px; }
+.sdesc { font-size: 17px; color: var(--ink-mid); max-width: 580px; line-height: 1.7; margin-bottom: 56px; }
+.use-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; position: relative; z-index: 1; }
+.use-card { background: var(--cream); border: 1px solid var(--rule); border-radius: 14px; padding: 32px 28px; cursor: pointer; transition: all 0.32s cubic-bezier(0.34,1.15,0.64,1); text-decoration: none; display: block; position: relative; overflow: hidden; }
+.use-card::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--green-primary), var(--green-mid)); transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+.use-card:hover { border-color: var(--green-mid); transform: translateY(-5px); box-shadow: 0 14px 36px rgba(29,77,42,0.1); }
+.use-card:hover::after { transform: scaleX(1); }
+.icon-box { width: 48px; height: 48px; border-radius: 12px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; margin-bottom: 18px; transition: transform 0.32s cubic-bezier(0.34,1.5,0.64,1), background 0.3s; }
+.use-card:hover .icon-box { transform: rotate(-8deg) scale(1.12); background: var(--green-primary); }
+.use-card:hover .icon-box svg { stroke: white; }
+.icon-box svg { width: 22px; height: 22px; stroke: var(--green-primary); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s; }
+.utitle { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+.udesc { font-size: 13px; color: var(--ink-mid); line-height: 1.6; }
+
+/* HOW IT WORKS */
+.hiw-bg {
+  background: var(--cream); padding: 96px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); position: relative;
+}
+.hiw-bg::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(-45deg, transparent, transparent 58px, rgba(29,77,42,0.011) 58px, rgba(29,77,42,0.011) 59px); pointer-events: none; }
+.hiw-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+.hiw-top { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; flex-wrap: wrap; gap: 20px; }
+.hiw-tabs { display: flex; gap: 8px; }
+.hiw-tab { font-size: 14px; font-weight: 500; padding: 10px 24px; border-radius: 6px; border: 1px solid var(--rule); cursor: pointer; transition: all 0.25s; color: var(--ink-mid); background: var(--warm-white); }
+.hiw-tab.active { background: var(--green-deep); color: white; border-color: var(--green-deep); box-shadow: 0 4px 16px rgba(29,77,42,0.22); }
+.hiw-panel { display: none; }
+.hiw-panel.active { display: block; animation: fadeUp 0.35s ease both; }
+.hiw-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 0; position: relative; }
+.hiw-steps::before { content: ''; position: absolute; top: 36px; left: calc(33.33% - 10px); right: calc(33.33% - 10px); height: 1px; background: linear-gradient(to right, var(--green-primary), var(--caramel-light)); z-index: 0; }
+.hiw-step { background: var(--warm-white); border: 1px solid var(--rule); border-radius: 14px; padding: 36px 32px; margin: 0 10px; position: relative; z-index: 1; transition: transform 0.3s cubic-bezier(0.34,1.2,0.64,1), box-shadow 0.3s; }
+.hiw-step:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(29,77,42,0.09); }
+.step-num { width: 44px; height: 44px; border-radius: 50%; background: var(--green-deep); color: white; font-family: var(--font-display); font-size: 18px; font-weight: 700; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; box-shadow: 0 4px 16px rgba(29,77,42,0.3); }
+.hiw-step h3 { font-size: 17px; font-weight: 600; color: var(--ink); margin-bottom: 10px; }
+.hiw-step p { font-size: 14px; color: var(--ink-mid); line-height: 1.65; }
+
+/* TIERS */
+.tiers-bg { background: var(--green-deep); padding: 96px 0; position: relative; overflow: hidden; }
+.tiers-bg::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(168,201,176,0.065) 1px, transparent 1px); background-size: 34px 34px; pointer-events: none; }
+.tiers-bg::after { content: ''; position: absolute; width: 700px; height: 700px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.04); top: -220px; right: -220px; pointer-events: none; }
+.tiers-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+.tiers-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.tier { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 36px 32px; display: flex; flex-direction: column; transition: all 0.32s cubic-bezier(0.34,1.1,0.64,1); position: relative; overflow: hidden; }
+.tier::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(to right, var(--green-mid), var(--green-light)); opacity: 0; transition: opacity 0.3s; }
+.tier:hover { background: rgba(255,255,255,0.09); transform: translateY(-5px); }
+.tier:hover::before { opacity: 1; }
+.tier.feat { background: white; border-color: white; box-shadow: 0 24px 64px rgba(0,0,0,0.28); transform: translateY(-10px); }
+.tier.feat:hover { transform: translateY(-14px); }
+.tier.feat::before { background: linear-gradient(to right, var(--caramel), var(--caramel-light)); opacity: 1; }
+.tier-badge { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 3px 10px; border-radius: 20px; background: var(--caramel-light); color: var(--green-deep); margin-bottom: 20px; align-self: flex-start; }
+.tier-name { font-family: var(--font-display); font-size: 26px; font-weight: 600; color: white; margin-bottom: 8px; }
+.tier.feat .tier-name { color: var(--green-deep); }
+.tier-desc { font-size: 14px; color: rgba(255,255,255,0.45); line-height: 1.6; margin-bottom: 28px; }
+.tier.feat .tier-desc { color: var(--ink-mid); }
+.tier-list { flex: 1; list-style: none; margin-bottom: 32px; }
+.tier-list li { display: flex; align-items: flex-start; gap: 10px; font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.5; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+.tier.feat .tier-list li { color: var(--ink-mid); border-bottom-color: var(--rule); }
+.tier-list li:last-child { border-bottom: none; }
+.chk { color: var(--green-light); font-weight: 700; flex-shrink: 0; }
+.tier.feat .chk { color: var(--green-primary); }
+.tier-cta { display: block; text-align: center; font-size: 14px; font-weight: 600; padding: 13px; border-radius: 8px; text-decoration: none; transition: all 0.25s; border: 1px solid rgba(255,255,255,0.2); color: white; }
+.tier-cta:hover { background: rgba(255,255,255,0.1); }
+.tier.feat .tier-cta { background: var(--green-deep); color: white; border-color: var(--green-deep); }
+.tier.feat .tier-cta:hover { background: var(--green-primary); }
+
+/* TESTIMONIALS */
+.testi-bg { padding: 96px 0; background: var(--warm-white); border-top: 1px solid var(--rule); position: relative; overflow: hidden; }
+.testi-bg::before { content: '\201C'; position: absolute; top: -30px; left: 32px; font-family: var(--font-display); font-size: 420px; line-height: 1; color: var(--green-pale); pointer-events: none; z-index: 0; font-weight: 700; }
+.testi-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.tcard { background: var(--cream); border: 1px solid var(--rule); border-radius: 14px; padding: 32px; transition: all 0.32s cubic-bezier(0.34,1.1,0.64,1); }
+.tcard:hover { transform: translateY(-5px); box-shadow: 0 14px 36px rgba(29,77,42,0.09); border-color: var(--green-light); }
+.stars { color: var(--caramel-light); font-size: 13px; margin-bottom: 16px; letter-spacing: 3px; }
+.tquote { font-size: 15px; color: var(--ink-mid); line-height: 1.72; margin-bottom: 24px; font-style: italic; }
+.tauthor { display: flex; align-items: center; gap: 12px; }
+.tavatar { width: 40px; height: 40px; border-radius: 50%; background: var(--green-pale); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 700; font-size: 14px; color: var(--green-deep); flex-shrink: 0; border: 2px solid var(--green-light); }
+.tname { font-size: 13px; font-weight: 600; color: var(--ink); }
+.trole { font-size: 12px; color: var(--ink-light); }
+.ttag { display: inline-block; font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 8px; border-radius: 20px; margin-top: 4px; }
+.ttag.clinic { background: var(--slate-pale); color: var(--slate); }
+.ttag.dvm { background: var(--green-pale); color: var(--green-deep); }
+
+/* WHY */
+.why-bg { background: var(--cream); padding: 96px 0; border-top: 1px solid var(--rule); position: relative; overflow: hidden; }
+.why-bg::after { content: ''; position: absolute; right: -80px; top: 80px; width: 280px; height: 280px; border: 1px solid var(--green-pale); border-radius: 20px; transform: rotate(14deg); pointer-events: none; }
+.why-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+.why-pts { list-style: none; }
+.why-pt { display: flex; gap: 18px; align-items: flex-start; padding: 22px 0; border-bottom: 1px solid var(--rule); }
+.why-pt:last-child { border-bottom: none; }
+.w-icon { width: 44px; height: 44px; border-radius: 10px; background: var(--green-pale); display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: transform 0.32s cubic-bezier(0.34,1.5,0.64,1), background 0.3s; }
+.w-icon svg { width: 20px; height: 20px; stroke: var(--green-primary); fill: none; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s; }
+.why-pt:hover .w-icon { transform: scale(1.14) rotate(-5deg); background: var(--green-primary); }
+.why-pt:hover .w-icon svg { stroke: white; }
+.wptitle { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 5px; }
+.wpdesc { font-size: 13px; color: var(--ink-mid); line-height: 1.65; }
+.why-stats { display: flex; flex-direction: column; gap: 20px; position: sticky; top: 80px; }
+.wstat { background: var(--warm-white); border: 1px solid var(--rule); border-radius: 14px; padding: 30px 32px; display: flex; align-items: center; gap: 20px; transition: all 0.3s cubic-bezier(0.34,1.1,0.64,1); }
+.wstat:hover { transform: translateX(7px); box-shadow: -4px 0 0 var(--green-primary), 0 8px 24px rgba(0,0,0,0.06); }
+.wstat.dk { background: var(--green-deep); border-color: var(--green-deep); }
+.wstat.dk:hover { box-shadow: -4px 0 0 var(--caramel-light), 0 8px 24px rgba(29,77,42,0.3); }
+.wsnum { font-family: var(--font-display); font-size: 44px; font-weight: 700; color: var(--green-deep); line-height: 1; white-space: nowrap; }
+.wstat.dk .wsnum { color: white; }
+.wstext { font-size: 14px; color: var(--ink-mid); line-height: 1.55; }
+.wstat.dk .wstext { color: rgba(255,255,255,0.52); }
+
+/* COMPARE */
+.cmp-bg { background: var(--warm-white); padding: 96px 0; border-top: 1px solid var(--rule); position: relative; overflow: hidden; }
+.cmp-bg::before { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, var(--rule) 1px, transparent 1px); background-size: 32px 32px; opacity: 0.38; }
+.cmp-inner { max-width: 1100px; margin: 0 auto; padding: 0 48px; position: relative; z-index: 1; }
+.cmp-table { width: 100%; border-collapse: separate; border-spacing: 0; border-radius: 14px; overflow: hidden; border: 1px solid var(--rule); box-shadow: 0 8px 36px rgba(0,0,0,0.07); }
+.cmp-table th { background: var(--green-deep); color: white; font-size: 13px; font-weight: 600; padding: 18px 20px; text-align: left; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.cmp-table th.hl { background: var(--green-primary); }
+.cmp-table td { padding: 14px 20px; font-size: 14px; color: var(--ink-mid); border-bottom: 1px solid var(--rule); background: var(--warm-white); transition: background 0.15s; }
+.cmp-table td.hl { background: var(--green-pale); }
+.cmp-table tr:last-child td { border-bottom: none; }
+.cmp-table tbody tr:hover td { background: #f0ede8; }
+.cmp-table tbody tr:hover td.hl { background: #d4e9da; }
+.yes { color: var(--green-primary); font-weight: 600; }
+.no { color: #A03030; }
+.partial { color: var(--caramel); }
+
+/* CTA */
+.cta-sec { background: var(--green-deep); padding: 100px 48px; text-align: center; position: relative; overflow: hidden; }
+.cta-sec::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 55% at 50% 110%, rgba(74,140,92,0.35), transparent); }
+.cta-sec::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(circle, rgba(168,201,176,0.09) 1px, transparent 1px); background-size: 26px 26px; pointer-events: none; }
+.cta-inner { max-width: 720px; margin: 0 auto; position: relative; z-index: 1; }
+.cta-eye { font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--caramel-light); margin-bottom: 20px; }
+.cta-title { font-family: var(--font-display); font-size: clamp(32px,4vw,56px); font-weight: 700; color: white; line-height: 1.1; margin-bottom: 20px; }
+.cta-title em { font-style: italic; color: var(--green-light); }
+.cta-sub { font-size: 17px; color: rgba(255,255,255,0.46); line-height: 1.7; margin-bottom: 44px; }
+.cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.cta-phone { margin-top: 28px; font-size: 14px; color: rgba(255,255,255,0.28); }
+.cta-phone a { color: rgba(255,255,255,0.5); text-decoration: none; transition: color 0.2s; }
+.cta-phone a:hover { color: white; }
+
+/* FOOTER */
+footer { background: var(--ink); padding: 60px 48px 32px; }
+.foot-inner { max-width: 1100px; margin: 0 auto; }
+.foot-top { display: grid; grid-template-columns: 240px 1fr; gap: 72px; margin-bottom: 48px; }
+.foot-logo { font-family: var(--font-display); font-size: 22px; font-weight: 700; color: white; margin-bottom: 12px; }
+.foot-tag { font-size: 13px; color: rgba(255,255,255,0.28); line-height: 1.65; margin-bottom: 20px; }
+.foot-ph { font-size: 14px; color: rgba(255,255,255,0.38); }
+.foot-ph a { color: var(--caramel-light); text-decoration: none; transition: color 0.2s; }
+.foot-ph a:hover { color: white; }
+.foot-cols { display: grid; grid-template-columns: repeat(4,1fr); gap: 32px; }
+.foot-col h4 { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(255,255,255,0.22); margin-bottom: 16px; }
+.foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.foot-col a { font-size: 13px; color: rgba(255,255,255,0.38); text-decoration: none; transition: color 0.2s; }
+.foot-col a:hover { color: rgba(255,255,255,0.85); }
+.foot-bot { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.foot-copy, .foot-states { font-size: 12px; color: rgba(255,255,255,0.18); }
+
+/* REVEAL */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.d1 { transition-delay: 0.1s; } .d2 { transition-delay: 0.2s; } .d3 { transition-delay: 0.3s; } .d4 { transition-delay: 0.4s; }
+
+@media (max-width: 900px) {
+  nav { padding: 0 24px; } .nav-links { display: none; }
+  .hero { padding: 100px 24px 64px; }
+  .section, .hiw-inner, .tiers-inner, .testi-inner, .why-inner, .cmp-inner { padding-left: 24px; padding-right: 24px; }
+  .use-grid, .hiw-steps, .tiers-grid, .testi-grid { grid-template-columns: 1fr; }
+  .hiw-steps::before { display: none; }
+  .hiw-step { margin: 0 0 16px; }
+  .why-grid { grid-template-columns: 1fr; }
+  .why-stats { position: static; }
+  .foot-top { grid-template-columns: 1fr; gap: 32px; }
+  .foot-cols { grid-template-columns: repeat(2,1fr); }
+  .trust-stats { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">R</div>
+    <div class="nav-logo-text">RSVP</div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why-rsvp">Why RSVP</a></li>
+    <li><a href="#testimonials">Stories</a></li>
+  </ul>
+  <div class="nav-ctas">
+    <a href="#" class="btn-ghost">Log in</a>
+    <a href="#" class="btn-primary">Get started</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div>
+  <div class="ring ring-a"></div><div class="ring ring-b"></div><div class="ring ring-c"></div>
+
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Relief Services for Veterinary Practitioners &middot; Since 1992</div>
+    <div class="hero-toggle">
+      <button class="toggle-btn active" onclick="switchPanel('clinic',this)">I need coverage</button>
+      <button class="toggle-btn" onclick="switchPanel('dvm',this)">I want to do relief</button>
+    </div>
+    <div class="hero-content">
+      <div class="hero-panel active" id="panel-clinic">
+        <h1>Your clinic keeps running.<br><em>We handle the rest.</em></h1>
+        <p class="hero-sub">One conversation with RSVP and we'll find you a qualified, vetted relief vet or tech. Fast. No cold calls, no uncertainty, no gaps in care.</p>
+        <div class="hero-cta-row">
+          <a href="#" class="btn-hero-primary">Request coverage now</a>
+          <a href="#how-it-works" class="btn-hero-secondary">See how it works</a>
+        </div>
+        <div class="hero-tags">
+          <a href="#" class="qtag">Same-day coverage</a>
+          <a href="#" class="qtag">Planned leave</a>
+          <a href="#" class="qtag">Permanent placement</a>
+          <a href="#" class="qtag">Tech staffing</a>
+        </div>
+      </div>
+      <div class="hero-panel" id="panel-dvm">
+        <h1>Practice the way<br><em>you want to work.</em></h1>
+        <p class="hero-sub">Flexible shifts, a personal manager who knows you, and payment in your account fast. The freedom of independent relief, without going it alone.</p>
+        <div class="hero-cta-row">
+          <a href="#" class="btn-hero-primary">Join as a relief vet</a>
+          <a href="#" class="btn-hero-secondary">Browse opportunities</a>
+        </div>
+        <div class="hero-tags">
+          <a href="#" class="qtag">Flexible scheduling</a>
+          <a href="#" class="qtag">10-min pay</a>
+          <a href="#" class="qtag">Concierge service</a>
+          <a href="#" class="qtag">Travel vet placements</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><div class="scroll-line"></div>Scroll</div>
+</section>
+
+<div class="trust-bar">
+  <div class="trust-inner">
+    <span class="trust-label">Trusted since 1992</span>
+    <div class="trust-stats">
+      <div class="trust-stat reveal"><div class="trust-stat-num" data-count="500">0</div><div class="trust-stat-lbl">Thousand shifts filled</div></div>
+      <div class="trust-stat reveal d1"><div class="trust-stat-num" data-count="20">0</div><div class="trust-stat-lbl">States served</div></div>
+      <div class="trust-stat reveal d2"><div class="trust-stat-num">30+</div><div class="trust-stat-lbl">Years in veterinary staffing</div></div>
+      <div class="trust-stat reveal d3"><div class="trust-stat-num">10 min</div><div class="trust-stat-lbl">Average pay processing</div></div>
+      <div class="trust-stat reveal d4"><div class="trust-stat-num">1</div><div class="trust-stat-lbl">Call to get started</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="use-bg">
+  <div class="section">
+    <div class="slabel reveal">What we cover</div>
+    <div class="stitle reveal">Relief staffing for<br>every situation.</div>
+    <p class="sdesc reveal">From planned leave to seasonal surges to permanent hiring, RSVP has covered it thousands of times before. We know this industry because we have never left it.</p>
+    <div class="use-grid">
+
+      <a href="#" class="use-card reveal">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><line x1="9" y1="22" x2="9" y2="12"/><line x1="15" y1="22" x2="15" y2="12"/><line x1="12" y1="5" x2="12" y2="9"/><line x1="10" y1="7" x2="14" y2="7"/></svg></div>
+        <div class="utitle">Emergency coverage</div>
+        <div class="udesc">Coverage gaps happen for all kinds of reasons. When you need a qualified vet or tech, we have someone ready.</div>
+      </a>
+
+      <a href="#" class="use-card reveal d1">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/><circle cx="8" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="15" r="1" fill="currentColor" stroke="none"/><circle cx="16" cy="15" r="1" fill="currentColor" stroke="none"/></svg></div>
+        <div class="utitle">Planned leave coverage</div>
+        <div class="udesc">Vacation, maternity, or sabbatical. We'll schedule consistent coverage for the full duration.</div>
+      </a>
+
+      <a href="#" class="use-card reveal d2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg></div>
+        <div class="utitle">Surge staffing</div>
+        <div class="udesc">Seasonal demand spike or high-volume period. Add capacity without adding permanent overhead.</div>
+      </a>
+
+      <a href="#" class="use-card reveal d1">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><polyline points="8.5 11 11 13.5 14.5 8.5"/></svg></div>
+        <div class="utitle">Permanent placement</div>
+        <div class="udesc">When a great relief vet becomes part of your team, we support that transition too. Nationwide.</div>
+      </a>
+
+      <a href="#" class="use-card reveal d2">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 100 10A5 5 0 0012 2z"/><path d="M8 14c-3.5.5-6 2.5-6 4v1h16v-1c0-1.5-2.5-3.5-6-4"/><path d="M15 14l2 3 2-3"/></svg></div>
+        <div class="utitle">Tech and support staff</div>
+        <div class="udesc">Credentialed vet techs, W-2 employed and placed across Texas, Florida, Georgia and beyond.</div>
+      </a>
+
+      <a href="#" class="use-card reveal d3">
+        <div class="icon-box"><svg viewBox="0 0 24 24"><line x1="3" y1="22" x2="21" y2="22"/><rect x="6" y="14" width="3" height="8"/><rect x="10.5" y="8" width="3" height="14"/><rect x="15" y="11" width="3" height="11"/><polyline points="3 8 7 5 11 7 15 3 21 6"/></svg></div>
+        <div class="utitle">Shelters and government</div>
+        <div class="udesc">Municipal animal shelters, county contracts, and government facilities. We know this space.</div>
+      </a>
+
+    </div>
+  </div>
+</div>
+
+<div id="how-it-works" class="hiw-bg">
+  <div class="hiw-inner">
+    <div class="hiw-top">
+      <div>
+        <div class="slabel reveal">How it works</div>
+        <div class="stitle reveal" style="margin-bottom:0;">Simple from the start.</div>
+      </div>
+      <div class="hiw-tabs reveal">
+        <button class="hiw-tab active" onclick="switchHiw('clinic',this)">For clinics</button>
+        <button class="hiw-tab" onclick="switchHiw('dvm',this)">For relief DVMs</button>
+        <button class="hiw-tab" onclick="switchHiw('tech',this)">For vet techs</button>
+      </div>
+    </div>
+
+    <div class="hiw-panel active" id="hiw-clinic">
+      <div class="hiw-steps">
+        <div class="hiw-step reveal"><div class="step-num">01</div><h3>Tell us what you need</h3><p>One call or form submission. Tell us the dates, the role, and any preferences. Your account manager takes it from there.</p></div>
+        <div class="hiw-step reveal d1"><div class="step-num">02</div><h3>We find your match</h3><p>We draw from our network of thousands of vetted, licensed professionals. You get a curated match, not a random name from a roster.</p></div>
+        <div class="hiw-step reveal d2"><div class="step-num">03</div><h3>Coverage confirmed</h3><p>Your relief professional shows up prepared. Schedules are often set months in advance, so your clinic stays running without interruption.</p></div>
+      </div>
+    </div>
+    <div class="hiw-panel" id="hiw-dvm">
+      <div class="hiw-steps">
+        <div class="hiw-step reveal"><div class="step-num">01</div><h3>Apply in minutes</h3><p>Submit your license info, preferred locations, and availability. A personal manager will reach out to get to know you, not just your credentials.</p></div>
+        <div class="hiw-step reveal d1"><div class="step-num">02</div><h3>Pick your shifts</h3><p>Browse available shifts through the RSVP app or let your Concierge manager build your schedule. You are always in control of what you accept.</p></div>
+        <div class="hiw-step reveal d2"><div class="step-num">03</div><h3>Work. Get paid. Repeat.</h3><p>Payment processes in 10 minutes through QuickPay. One consolidated 1099. Your manager handles everything else.</p></div>
+      </div>
+    </div>
+    <div class="hiw-panel" id="hiw-tech">
+      <div class="hiw-steps">
+        <div class="hiw-step reveal"><div class="step-num">01</div><h3>Join the RSVP network</h3><p>Apply as a credentialed vet tech. You're hired as a W-2 employee of RSVP, giving you payroll stability with full scheduling flexibility.</p></div>
+        <div class="hiw-step reveal d1"><div class="step-num">02</div><h3>Choose your clinics</h3><p>Set your geographic radius and availability. Your manager matches you to clinics that fit your skills and schedule. Variety, on your terms.</p></div>
+        <div class="hiw-step reveal d2"><div class="step-num">03</div><h3>Bi-monthly direct deposit</h3><p>Regular payroll, no chasing checks. Experience multiple practice environments while earning top wages as a W-2 RSVP employee.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="services" class="tiers-bg">
+  <div class="tiers-inner">
+    <div style="margin-bottom:56px;">
+      <div class="slabel reveal" style="color:var(--caramel-light);">Service tiers</div>
+      <div class="stitle reveal" style="color:white;">Choose how you<br>want to work with us.</div>
+      <p class="sdesc reveal" style="color:rgba(255,255,255,0.45);margin-bottom:0;">From self-directed to fully managed. RSVP adapts to how you work, not the other way around.</p>
+    </div>
+    <div class="tiers-grid">
+      <div class="tier reveal">
+        <div class="tier-name">App</div>
+        <p class="tier-desc">For independent relief vets who want scheduling and invoicing tools without the overhead.</p>
+        <ul class="tier-list">
+          <li><span class="chk">✓</span> RSVP mobile app access</li>
+          <li><span class="chk">✓</span> Personal shift calendar</li>
+          <li><span class="chk">✓</span> One-touch digital invoicing</li>
+          <li><span class="chk">✓</span> Mileage and earnings tracking</li>
+          <li><span class="chk">✓</span> License document storage</li>
+          <li><span class="chk">✓</span> Clinical reference library</li>
+        </ul>
+        <a href="#" class="tier-cta">Get started free</a>
+      </div>
+      <div class="tier feat reveal d1">
+        <div class="tier-badge">Most popular</div>
+        <div class="tier-name">Concierge</div>
+        <p class="tier-desc" style="color:var(--ink-mid);">A personal manager actively builds your schedule, advocates for you, and handles the logistics end-to-end.</p>
+        <ul class="tier-list">
+          <li><span class="chk">✓</span> Everything in App</li>
+          <li><span class="chk">✓</span> Dedicated personal manager</li>
+          <li><span class="chk">✓</span> Custom schedule built around you</li>
+          <li><span class="chk">✓</span> QuickPay: payment in 10 minutes</li>
+          <li><span class="chk">✓</span> Backup coverage if you cancel</li>
+          <li><span class="chk">✓</span> Multi-day guaranteed contracts</li>
+          <li><span class="chk">✓</span> Free CPA tax consultation</li>
+          <li><span class="chk">✓</span> RSVP Cares 24/7 counseling</li>
+        </ul>
+        <a href="#" class="tier-cta">Get started free</a>
+      </div>
+      <div class="tier reveal d2">
+        <div class="tier-name">Travel</div>
+        <p class="tier-desc">For relief vets ready to explore. RSVP coordinates multi-week placements in cities across our 20-state network.</p>
+        <ul class="tier-list">
+          <li><span class="chk">✓</span> Everything in Concierge</li>
+          <li><span class="chk">✓</span> City-based placement requests</li>
+          <li><span class="chk">✓</span> Accommodation coordination</li>
+          <li><span class="chk">✓</span> Extended contract structure</li>
+          <li><span class="chk">✓</span> Travel expense guidance</li>
+        </ul>
+        <a href="#" class="tier-cta">Learn more</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="testimonials" class="testi-bg">
+  <div class="testi-inner">
+    <div class="slabel reveal">What people say</div>
+    <div class="stitle reveal" style="margin-bottom:16px;">The relationship is the product.</div>
+    <p class="sdesc reveal">This is the consistent pattern across 30 years of doing this work.</p>
+    <div class="testi-grid">
+      <div class="tcard reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"They take the time to get to know you as a veterinarian and as a person. I've tried other platforms. There's no comparison."</p><div class="tauthor"><div class="tavatar">D</div><div><div class="tname">Dr. Sarah Chen</div><div class="trole">Full-time relief DVM &middot; Florida</div><span class="ttag dvm">Relief DVM</span></div></div></div>
+      <div class="tcard reveal d1"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"When our associate went on maternity leave, RSVP provided consistent coverage for 12 weeks. Our clients never noticed a gap."</p><div class="tauthor"><div class="tavatar">A</div><div><div class="tname">Ashley Hill</div><div class="trole">Practice Manager &middot; Brown Trail Animal Hospital</div><span class="ttag clinic">Clinic</span></div></div></div>
+      <div class="tcard reveal d2"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"My manager knows my preferences, books me months ahead, and I haven't had to chase a single invoice. I just show up and do the work I love."</p><div class="tauthor"><div class="tavatar">M</div><div><div class="tname">Dr. Michael Torres</div><div class="trole">Concierge DVM &middot; Texas</div><span class="ttag dvm">Relief DVM</span></div></div></div>
+      <div class="tcard reveal"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"They have given me more time with my family. I can take vacation knowing the clinic is covered, and covered well."</p><div class="tauthor"><div class="tavatar">B</div><div><div class="tname">Dr. Bill McGhee</div><div class="trole">Practice Owner &middot; Castle West Animal Hospital</div><span class="ttag clinic">Clinic</span></div></div></div>
+      <div class="tcard reveal d1"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"I enjoy being able to browse the shift list and pick what works for my schedule week to week. It's the control I always wanted."</p><div class="tauthor"><div class="tavatar">L</div><div><div class="tname">Dr. Lisa Park</div><div class="trole">Part-time relief DVM &middot; Georgia</div><span class="ttag dvm">Relief DVM</span></div></div></div>
+      <div class="tcard reveal d2"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div><p class="tquote">"We get the same high-quality relief vets on repeat. That consistency of care matters to our patients and our team."</p><div class="tauthor"><div class="tavatar">R</div><div><div class="tname">Rachel Nguyen, DVM</div><div class="trole">Medical Director &middot; North Texas</div><span class="ttag clinic">Clinic</span></div></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="why-rsvp" class="why-bg">
+  <div class="why-inner">
+    <div class="why-grid">
+      <div>
+        <div class="slabel reveal">Why RSVP</div>
+        <div class="stitle reveal">Platforms sell speed.<br>We sell outcomes.</div>
+        <p class="sdesc reveal" style="margin-bottom:32px;">Speed is only valuable until something goes wrong. That is when RSVP's value spikes, and why clinics and DVMs have stayed with us for decades.</p>
+        <ul class="why-pts">
+          <li class="why-pt reveal">
+            <div class="w-icon"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg></div>
+            <div><div class="wptitle">Exception handling</div><div class="wpdesc">When schedules shift, clinics change, or conflict arises mid-placement, we step in. Platforms send a notification. We pick up the phone.</div></div>
+          </li>
+          <li class="why-pt reveal d1">
+            <div class="w-icon"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></div>
+            <div><div class="wptitle">Emotional safety</div><div class="wpdesc">Veterinary professionals are burned out and protective of their reputation. Trust outweighs convenience when careers are on the line.</div></div>
+          </li>
+          <li class="why-pt reveal d2">
+            <div class="w-icon"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+            <div><div class="wptitle">We advocate for you</div><div class="wpdesc">Platforms are neutral by design. RSVP can take your side. If a clinic is not a good fit, we'll handle that conversation so you don't have to.</div></div>
+          </li>
+          <li class="why-pt reveal d3">
+            <div class="w-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><circle cx="16" cy="7" r="3"/><path d="M3 21v-2a4 4 0 014-4h4a4 4 0 014 4v2"/><path d="M19 11c1.7.4 3 2 3 3.8V21" stroke-dasharray="2 2"/></svg></div>
+            <div><div class="wptitle">DVMs and techs, together</div><div class="wpdesc">The only relief staffing company that covers your entire team: veterinarians, vet techs, and support staff under one relationship.</div></div>
+          </li>
+        </ul>
+      </div>
+      <div class="why-stats">
+        <div class="wstat dk reveal"><div class="wsnum">88%</div><div class="wstext">of RSVP revenue comes from DVMs working 3+ shifts per month. That's not a volume play. That's relationship compounding.</div></div>
+        <div class="wstat reveal d1"><div class="wsnum">30 yr</div><div class="wstext">Most of our clinic relationships span years, not months. That depth of trust is what keeps RSVP running when competitors come and go.</div></div>
+        <div class="wstat reveal d2"><div class="wsnum">1992</div><div class="wstext">The year RSVP started. Most competitors were founded after 2018. We were here before "the future of work" was a pitch deck.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="cmp-bg">
+  <div class="cmp-inner">
+    <div class="slabel reveal">How we compare</div>
+    <div class="stitle reveal" style="margin-bottom:12px;">We don't compete on everything.<br>We win where it matters.</div>
+    <p class="sdesc reveal">We cannot outspend VC-backed platforms. We can out-care them. We can outlast them. We can out-trust them.</p>
+    <div style="overflow-x:auto;">
+      <table class="cmp-table reveal">
+        <thead><tr><th>Capability</th><th class="hl">RSVP</th><th>Roo</th><th>IndeVets</th><th>FlexVet</th></tr></thead>
+        <tbody>
+          <tr><td>Personal manager for every vet</td><td class="hl yes">Always</td><td class="partial">Limited</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+          <tr><td>Covers vet techs and DVMs</td><td class="hl yes">Both</td><td class="yes">Yes</td><td class="no">DVMs only</td><td class="partial">Primarily DVMs</td></tr>
+          <tr><td>Backup if vet cancels</td><td class="hl yes">Yes</td><td class="no">No</td><td class="yes">Yes</td><td class="no">No</td></tr>
+          <tr><td>Fast payment (under 24 hrs)</td><td class="hl yes">10 minutes</td><td class="yes">2 days</td><td class="partial">Salary model</td><td class="yes">48 hrs</td></tr>
+          <tr><td>Human exception handling</td><td class="hl yes">Always</td><td class="no">App only</td><td class="yes">Yes</td><td class="partial">Partial</td></tr>
+          <tr><td>30+ years of relationships</td><td class="hl yes">Yes</td><td class="no">Founded 2020</td><td class="no">Founded 2018</td><td class="no">Newer</td></tr>
+          <tr><td>Vet wellness and counseling</td><td class="hl yes">RSVP Cares</td><td class="no">No</td><td class="partial">Limited</td><td class="no">No</td></tr>
+          <tr><td>Independent contractor (1099)</td><td class="hl yes">Yes</td><td class="yes">Yes</td><td class="no">W-2 only</td><td class="yes">Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<section class="cta-sec">
+  <div class="cta-inner">
+    <div class="cta-eye">Ready to get started</div>
+    <h2 class="cta-title">The partner you've been<br>looking for has been <em>here since 1992.</em></h2>
+    <p class="cta-sub">Whether you're a clinic who needs coverage tomorrow or a vet who wants to take back control of your schedule, this is the conversation worth having.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-hero-primary">Request coverage</a>
+      <a href="#" class="btn-hero-secondary">Join as a DVM or tech</a>
+    </div>
+    <p class="cta-phone">Or call us directly: <a href="tel:8002564078">800-256-4078</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <div class="foot-logo">RSVP</div>
+        <p class="foot-tag">Relief Services for Veterinary Practitioners. Your reliable partner in veterinary staffing, before, during, and after every shift.</p>
+        <div class="foot-ph">800-256-4078 &middot; <a href="mailto:info@reliefvet.com">info@reliefvet.com</a></div>
+      </div>
+      <div class="foot-cols">
+        <div class="foot-col"><h4>For Clinics</h4><ul><li><a href="#">Request coverage</a></li><li><a href="#">How it works</a></li><li><a href="#">Permanent placement</a></li><li><a href="#">Government contracts</a></li><li><a href="#">Clinic portal</a></li></ul></div>
+        <div class="foot-col"><h4>For DVMs</h4><ul><li><a href="#">Join RSVP</a></li><li><a href="#">Browse shifts</a></li><li><a href="#">Concierge service</a></li><li><a href="#">Travel vet program</a></li><li><a href="#">DVM app</a></li></ul></div>
+        <div class="foot-col"><h4>For Vet Techs</h4><ul><li><a href="#">Apply now</a></li><li><a href="#">W-2 employment</a></li><li><a href="#">Available territories</a></li><li><a href="#">Flexible scheduling</a></li></ul></div>
+        <div class="foot-col"><h4>Company</h4><ul><li><a href="#">About RSVP</a></li><li><a href="#">Our team</a></li><li><a href="#">Testimonials</a></li><li><a href="#">Contact us</a></li><li><a href="#">Privacy policy</a></li></ul></div>
+      </div>
+    </div>
+    <div class="foot-bot">
+      <div class="foot-copy">&copy; 2026 RSVP. Relief Services for Veterinary Practitioners. All rights reserved.</div>
+      <div class="foot-states">Serving TX &middot; FL &middot; GA &middot; NC &middot; SC &middot; TN &middot; KY &middot; MO &middot; AR &middot; IN &middot; MD &middot; MI &middot; AZ &middot; ID &middot; SD &middot; HI and more.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+function switchPanel(type, btn) {
+  document.querySelectorAll('.hero-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('panel-' + type).classList.add('active');
+  btn.classList.add('active');
+}
+function switchHiw(type, btn) {
+  document.querySelectorAll('.hiw-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.hiw-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('hiw-' + type).classList.add('active');
+  btn.classList.add('active');
+  document.querySelectorAll('#hiw-' + type + ' .reveal').forEach(el => {
+    el.classList.remove('visible');
+    setTimeout(() => el.classList.add('visible'), 50);
+  });
+}
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+function animateCount(el) {
+  const target = parseInt(el.dataset.count);
+  if (!target) return;
+  const suffix = target >= 100 ? 'K+' : '';
+  let startTs = null;
+  const dur = 1400;
+  const tick = ts => {
+    if (!startTs) startTs = ts;
+    const prog = Math.min((ts - startTs) / dur, 1);
+    const ease = 1 - Math.pow(1 - prog, 3);
+    el.textContent = Math.floor(ease * target) + suffix;
+    if (prog < 1) requestAnimationFrame(tick);
+    else el.textContent = target + suffix;
+  };
+  requestAnimationFrame(tick);
+}
+const cntObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting && e.target.dataset.count) {
+      animateCount(e.target); cntObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('[data-count]').forEach(el => cntObs.observe(el));
+</script>
+</body>
+</html>
